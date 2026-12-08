@@ -21,13 +21,15 @@ public class CalculatorView extends JFrame {
     private JButton minusButton;
     private JButton multiplyButton;
     private JButton divideButton;
-    private JButton spaceButton;
+    private JButton openBracketButton;
+    private JButton closeBracketButton;
+    private JButton signButton;
     private JButton backspaceButton;
     private JButton clearButton;
     private JButton equalsButton;
 
     public CalculatorView() {
-        super("RPN Calculator");
+        super("Калькулятор");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout(5, 5));
 
@@ -49,36 +51,39 @@ public class CalculatorView extends JFrame {
         minusButton = new JButton("-");
         multiplyButton = new JButton("*");
         divideButton = new JButton("/");
-        spaceButton = new JButton("space");
+        openBracketButton = new JButton("(");
+        closeBracketButton = new JButton(")");
+        signButton = new JButton("±");
         backspaceButton = new JButton("←");
         clearButton = new JButton("C");
         equalsButton = new JButton("=");
 
         buttons.add(clearButton);
         buttons.add(backspaceButton);
-        buttons.add(spaceButton);
-        buttons.add(new JLabel());
+        buttons.add(signButton);
+        buttons.add(divideButton);
+        buttons.add(openBracketButton);
+        buttons.add(closeBracketButton);
+        buttons.add(multiplyButton);
+        buttons.add(minusButton);
         buttons.add(digitButtons[7]);
         buttons.add(digitButtons[8]);
         buttons.add(digitButtons[9]);
-        buttons.add(divideButton);
+        buttons.add(plusButton);
         buttons.add(digitButtons[4]);
         buttons.add(digitButtons[5]);
         buttons.add(digitButtons[6]);
-        buttons.add(multiplyButton);
+        buttons.add(equalsButton);
         buttons.add(digitButtons[1]);
         buttons.add(digitButtons[2]);
         buttons.add(digitButtons[3]);
-        buttons.add(minusButton);
         buttons.add(digitButtons[0]);
         buttons.add(pointButton);
-        buttons.add(equalsButton);
-        buttons.add(plusButton);
 
         add(display, BorderLayout.NORTH);
         add(buttons, BorderLayout.CENTER);
 
-        setSize(320, 320);
+        setSize(340, 340);
         setLocationRelativeTo(null);
     }
 
@@ -114,8 +119,16 @@ public class CalculatorView extends JFrame {
         return divideButton;
     }
 
-    public JButton getSpaceButton() {
-        return spaceButton;
+    public JButton getOpenBracketButton() {
+        return openBracketButton;
+    }
+
+    public JButton getCloseBracketButton() {
+        return closeBracketButton;
+    }
+
+    public JButton getSignButton() {
+        return signButton;
     }
 
     public JButton getBackspaceButton() {

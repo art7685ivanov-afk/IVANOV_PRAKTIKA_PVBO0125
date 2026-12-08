@@ -15,16 +15,30 @@ public class CalculatorController {
 
     private void bindButtons() {
         for (JButton button : view.getDigitButtons()) {
-            bindInsert(button);
+            String digit = button.getText();
+            button.addActionListener(e -> {
+                model.append(digit);
+                refresh();
+            });
         }
-        bindInsert(view.getPointButton());
-        bindInsert(view.getPlusButton());
-        bindInsert(view.getMinusButton());
-        bindInsert(view.getMultiplyButton());
-        bindInsert(view.getDivideButton());
-
-        view.getSpaceButton().addActionListener(e -> {
-            model.append(" ");
+        view.getPointButton().addActionListener(e -> {
+            model.append(".");
+            refresh();
+        });
+        view.getPlusButton().addActionListener(e -> insertOperator("+"));
+        view.getMinusButton().addActionListener(e -> insertOperator("-"));
+        view.getMultiplyButton().addActionListener(e -> insertOperator("*"));
+        view.getDivideButton().addActionListener(e -> insertOperator("/"));
+        view.getSignButton().addActionListener(e -> {
+            model.toggleSign();
+            refresh();
+        });
+        view.getOpenBracketButton().addActionListener(e -> {
+            model.append("(");
+            refresh();
+        });
+        view.getCloseBracketButton().addActionListener(e -> {
+            model.append(")");
             refresh();
         });
         view.getBackspaceButton().addActionListener(e -> {
@@ -41,12 +55,9 @@ public class CalculatorController {
         });
     }
 
-    private void bindInsert(JButton button) {
-        String text = button.getText();
-        button.addActionListener(e -> {
-            model.append(text);
-            refresh();
-        });
+    private void insertOperator(String operator) {
+        model.insertOperator(operator);
+        refresh();
     }
 
     private void refresh() {
